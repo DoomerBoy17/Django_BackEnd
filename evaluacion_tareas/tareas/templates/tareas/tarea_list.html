@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head><title>Lista de Tareas</title></head>
+<body>
+<h1>Lista de Tareas</h1>
+<a href="{% url 'tarea-create' %}">Crear nueva tarea</a>
+<ul>
+    {% for tarea in tareas %}
+        <li>
+            <a href="{% url 'tarea-detail' tarea.pk %}">{{ tarea.titulo }}</a>
+            (Prioridad: {{ tarea.prioridad }})
+        </li>
+    {% empty %}
+        <li>No hay tareas.</li>
+    {% endfor %}
+</ul>
+</body>
+</html>

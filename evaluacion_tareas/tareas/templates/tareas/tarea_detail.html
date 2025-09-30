@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ tarea.titulo }}</title></head>
+<body>
+<h1>{{ tarea.titulo }}</h1>
+<p>{{ tarea.descripcion }}</p>
+<p>Prioridad: {{ tarea.prioridad }}</p>
+<p>Vigente: {{ tarea.vigente }}</p>
+<p>Fecha creación: {{ tarea.fecha_creacion }}</p>
+<p>Fecha límite: {{ tarea.fecha_limite }}</p>
+
+<a href="{% url 'tarea-update' tarea.pk %}">Editar</a> |
+<a href="{% url 'tarea-delete' tarea.pk %}">Eliminar</a> |
+<a href="{% url 'tarea-list' %}">Volver a la lista</a>
+</body>
+</html>
